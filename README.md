@@ -2,9 +2,25 @@
 
 借助 AI 制作的程序化深海短片。沿着连续的探测器视角，穿过悬浮颗粒、岩壁与热泉管虫群落。
 
-这里展示本地最新交付的 **V7 Continuous**，并保存对应源码与素材。
+这里保留本地最新交付的 **V7 Continuous**、对应源码与素材，并提供实时互动版本。
 
-[在线观看](https://pinacc640.github.io/pelagia-showcase/) · [下载完整成片](https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Pelagia_Drift_V7_Continuous.mp4) · [下载原始源码包](https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Drift_V7_source.zip)
+[进入互动场景](https://pinacc640.github.io/pelagia-showcase/) · [观看原成片](https://pinacc640.github.io/pelagia-showcase/film.html) · [下载完整成片](https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Pelagia_Drift_V7_Continuous.mp4) · [下载原始源码包](https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Drift_V7_source.zip)
+
+## 互动体验
+
+![浏览器实时互动场景](assets/interactive.jpg)
+
+首页将原作品的热泉地形、烟囱与管虫网格移植到 WebGL 2，支持自由环视、移动、缩放，以及热泉全景、管虫群落、烟囱顶端三个观察点。烟羽、悬浮颗粒与生物随时间变化，声音可手动开启。
+
+为适应实时渲染，网格降低了细分，镜头、部分动画与光影也有调整，画面与原成片存在差异。
+
+鼠标拖动调整视角，滚轮或 ＋ / − 缩放，右键拖动平移。WASD 移动、Q / E 升降，空格暂停动画，R 或“复位”返回初始位置。手机支持单指拖动、双指缩放与平移，也可通过景点菜单快速移动。
+
+需要支持 WebGL 2 的现代浏览器，推荐开启硬件加速。深海与街道还需要浮点渲染支持。首次加载需下载网格与贴图，速度取决于网络和设备。性能不足可选择“流畅”画质，手机默认使用流畅画质。不支持实时场景时仍可观看原成片。
+
+本地预览可在仓库根目录运行 `python -m http.server 8000`，然后打开 `http://localhost:8000`。网页无需安装前端依赖，`web/` 保存交互代码、着色器与导出资源，`source/` 保留原渲染源码。
+
+上图为浏览器实时截图，下方图片为原成片截图。
 
 ![海底世界](assets/cover.jpg)
 
@@ -22,7 +38,7 @@
 
 ![深海探索](assets/abyss.jpg)
 
-以上图片直接截取自 V7 Continuous 成片。
+本节截图直接截取自 V7 Continuous 成片。
 
 ## 作品信息
 

@@ -1,24 +1,8 @@
-<!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="渊行 · Pelagia，V7 Continuous 程序化深海短片。连续探测器视角中的岩壁、热泉与管虫群落。">
-<title>渊行 · Pelagia</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#070f13;color:#e5eeed;font-family:system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:64px 24px}h1{font-family:serif;font-weight:400;font-size:clamp(36px,6vw,64px);letter-spacing:.06em;margin:14px 0}small{color:#71b7bb;letter-spacing:.18em}p{color:#a5babc;line-height:1.8}video{display:block;width:100%;margin:32px 0 16px;border-radius:8px;background:#000}a{color:#a2d4d5;text-underline-offset:5px}nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 56px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}img{width:100%;display:block;border-radius:6px}figcaption{color:#a5babc;font-size:13px;margin:10px 0 20px}footer{border-top:1px solid #21343b;padding-top:24px;margin-top:48px;font-size:13px}@media(max-width:650px){main{padding:36px 16px}.grid{grid-template-columns:1fr}}
-</style>
-<main>
-<small>V7 CONTINUOUS · AI-ASSISTED</small>
-<h1>渊行 · Pelagia</h1>
-<p>穿过悬浮颗粒，靠近岩壁与热泉管虫群落。<br>一部沿连续探测器视角展开的程序化深海短片。</p>
-<video controls playsinline preload="none" poster="assets/cover.jpg" src="https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Pelagia_Drift_V7_Continuous.mp4">浏览器暂不支持播放，请通过下方链接下载成片。</video>
-<p>V7 Continuous · 1920 × 1080 · 24 fps · 60 秒</p>
-<nav><a href="https://github.com/pinacc640/pelagia-showcase/releases/download/v7.0.0/Pelagia_Drift_V7_Continuous.mp4">下载完整成片</a><a href="https://github.com/pinacc640/pelagia-showcase">GitHub 仓库与源码</a></nav>
-<div class="grid">
-<figure><img src="assets/vent.jpg" alt="探测灯下的深海热泉地形" loading="lazy"><figcaption>热泉地形</figcaption></figure>
-<figure><img src="assets/riftia.jpg" alt="岩壁上的管虫群落" loading="lazy"><figcaption>管虫群落</figcaption></figure>
-<figure><img src="assets/abyss.jpg" alt="深海探索画面" loading="lazy"><figcaption>深海探索</figcaption></figure>
-</div>
-<footer><p>使用 Python、ModernGL 与 GLSL 制作。岩石贴图来自 Poly Haven。音轨使用 MBARI MARS 的 CC BY 4.0 海洋录音，经过处理并混合合成声音。完整署名与素材许可说明见仓库 README。</p></footer>
-</main>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="渊行，自由观察热泉、烟羽与管虫群落。"><meta name="theme-color" content="#082e38"><link rel="icon" href="data:,"><title>渊行 · 自由探索</title><link rel="stylesheet" href="web/style.css"></head><body>
+<canvas id="ocean" tabindex="0" aria-label="渊行互动场景，拖动环视 · 滚轮缩放 · WASD 移动 · Q / E 升降"></canvas>
+<header><a class="identity" href="./"><span class="mark">◡</span><span><b>渊行</b><small>PELAGIA</small></span></a><nav><a href="film.html">观看成片 ↗</a><a href="https://github.com/pinacc640/pelagia-showcase" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<div class="scene-label"><i></i>实时三维 · 深海热泉</div>
+<section id="loading" aria-live="polite"><div class="loader"></div><h1>走进渊行</h1><p id="load-message">正在准备场景与光影，首次加载需要下载模型及贴图。</p><a id="fallback" href="film.html" hidden>观看原成片 ↗</a></section>
+<aside id="intro"><h1>向深处，<br>再靠近一点。</h1><p>自由观察热泉、烟羽与管虫群落。</p></aside>
+<div class="toolbar" aria-label="场景控制"><select id="location" aria-label="景点"></select><button id="pause" aria-pressed="false">暂停动画</button><button id="tour" aria-pressed="false">自动环游</button><button id="zoom-in" aria-label="拉近">＋</button><button id="zoom-out" aria-label="拉远">−</button><button id="reset">复位</button><button id="sound" aria-pressed="false">声音关闭</button><select id="quality" aria-label="画质"><option value="low">流畅</option><option value="medium" selected>标准</option><option value="high">精细</option></select></div>
+<footer><p class="desktop-help">拖动环视 · 滚轮缩放 · WASD 移动 · Q / E 升降</p><p class="touch-help">单指旋转 · 双指缩放与平移 · 选择景点</p><span id="status">实时三维 · 深海热泉</span></footer><div id="notice" role="status"></div><audio id="ambience" src="web/ambience.mp3" preload="none" loop></audio><script type="module" src="web/scene.js"></script></body></html>
