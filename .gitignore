@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env
+.env.*
+*.mp4
+source/drift_v7_continuous*.jpg
+source/finalV7_*.jpg
